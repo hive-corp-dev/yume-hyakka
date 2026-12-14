@@ -9,6 +9,7 @@ import Breadcrumb from '@components/Breadcrumb.astro';
 import {COLUMN_SINGLE_METADATA} from '@data/metadata';
 import AdUnit from '@components/Article/Ads/AdUnit.astro';
 import { getCollection } from 'astro:content';
+import { formatDate } from '@utils/date';
 import ArticleContent from '../../components/Article/ArticleContent.astro';
 import { Image } from 'astro:assets';
 import { IoFolderOutline } from "react-icons/io5";
@@ -30,9 +31,32 @@ const breadcrumbLinks = [
 ]
 
 const url = Astro.url.origin;
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: entry.data.title,
+  description: entry.data.description,
+  image: [`${url}${entry.data.thumbnail.src}`],
+  datePublished: entry.data.publishedAt.toISOString(),
+  dateModified: entry.data.publishedAt.toISOString(),
+  author: {
+    "@type": "Organization",
+    name: "夢百科",
+    url: `${url}/about/`,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "夢百科",
+  },
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": Astro.url.href,
+  },
+};
 ---
 
 <BaseLayout title={`${entry.data.title} | ${COLUMN_SINGLE_METADATA.title}`} ogImageUrl={`${url}${entry.data.thumbnail.src}`} description={entry.data.description}>
+  <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
   <div class="mv">
     <p class="mv__title">コラム</p>
   </div>
@@ -50,6 +74,7 @@ const url = Astro.url.origin;
           </a>
         </div>
         <h1 class="title">{entry.data.title}</h1>
+        <p class="date">公開日：<time datetime={entry.data.publishedAt.toISOString()}>{formatDate(entry.data.publishedAt)}</time></p>
         <div class="thumb">
           <Image src={entry.data.thumbnail} width={1600} height={900} alt={entry.data.title} />
         </div>
@@ -213,6 +238,12 @@ const url = Astro.url.origin;
     left: 0;
     z-index: -1;
   }
+}
+
+.date {
+  margin-top: 1.2rem;
+  font-size: 1.4rem;
+  text-align: right;
 }
 
 .thumb {

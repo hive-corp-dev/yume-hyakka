@@ -39,7 +39,17 @@ export default defineConfig({
   integrations: [
     mdx(),
     react(),
-    sitemap(),
+    sitemap({
+      // Keep the sitemap to pages with their own content. These are noindex.
+      filter: (page) => {
+        const { pathname } = new URL(page);
+        return !(
+          pathname.startsWith("/article/keyword/") ||
+          pathname.startsWith("/column/category/") ||
+          /^\/article\/\d+\/?$/.test(pathname)
+        );
+      },
+    }),
     partytown({
       config: {
         forward: ["dataLayer.push"],

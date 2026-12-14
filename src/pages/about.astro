@@ -1,0 +1,241 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { ABOUT_METADATA } from '@data/metadata';
+
+const breadcrumbLinks = [
+	{ href: '/', label: 'ホーム' },
+	{ label: '夢百科について' },
+]
+---
+
+<BaseLayout title={ABOUT_METADATA.title} description={ABOUT_METADATA.description}>
+	<div class="mv">
+    <Container>
+			<h1 class="mv__title">
+				<span>夢百科について</span>
+			</h1>
+		</Container>
+  </div>
+	<div class="content">
+		<Breadcrumb data={breadcrumbLinks} />
+		<Container>
+			<div class="wrap">
+				<main class="main">
+          <div class="privacy">
+            <h2>1. サイトの内容</h2>
+            <p>夢百科は、夢に出てきたものや場面から、夢占いでの意味を調べられるサイトです。動物、人、場所、出来事などの<a href="/article/keyword">キーワード</a>から記事を探せます。夢や睡眠についての<a href="/column">コラム</a>も掲載しています。</p>
+
+            <h2>2. 夢占いの内容について</h2>
+            <p>夢占いの解釈は、言い伝えや象徴としての意味をもとにしたもので、科学的に証明されたものではありません。将来の出来事や、心や体の状態を判断するものでもありません。自分の気持ちを振り返るきっかけとしてお楽しみください。</p>
+            <p>眠れない日が続くときや、つらい夢で生活に支障があるときは、医療機関にご相談ください。</p>
+
+            <h2>3. 広告について</h2>
+            <p>夢百科は、広告とアフィリエイトプログラムの収益で運営しています。詳しくは<a href="/privacy-policy">プライバシーポリシー</a>をご覧ください。</p>
+          </div>
+				</main>
+			</div>
+		</Container>
+	</div>
+</BaseLayout>
+
+<style lang="scss">
+.mv{
+  padding: 20rem 0 12rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+	@include mixin.sp {
+    padding: 16rem 0 9rem;
+  }
+
+  &__title {
+    font-size: 3.2rem;
+    font-weight: bold;
+    color: white;
+    letter-spacing: .1em;
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: 100%;
+
+		span {
+			&:nth-child(1) {
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				width: 100%;
+				gap: 1.6rem;
+
+				@include mixin.sp {
+          font-size: 2.4rem;
+        }
+
+			}
+
+			&:nth-child(2) {
+				font-size: 2.4rem;
+				margin-top: 1.6rem;
+
+				@include mixin.sp {
+          font-size: 2rem;
+          margin-top: .8rem;
+        }
+			}
+		}
+  }
+}
+
+	.wrap {
+		position: relative;
+		z-index: 1;
+  display: flex;
+  gap: 4.8rem;
+  padding: 12rem 0 12rem;
+
+	@include mixin.sp {
+		padding: 8rem 0;
+	}
+}
+
+.content {
+	position: relative;
+	width: 100%;
+	background: #fff;
+
+	&::after {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		height: 100%;
+		width: 100%;
+		background-image: var(--bgImg);
+		background-size: 100% auto;
+		background-repeat: repeat-y;
+		opacity: 0.2;
+		pointer-events: none;
+
+    @include mixin.sp {
+			background-image: var(--bgImgSp);
+		}
+	}
+}
+
+.main {
+	position: relative;
+  flex-grow: 1;
+  padding-left: 2.4rem;
+  padding-right: 2.4rem;
+
+	@include mixin.sp {
+		padding-left: 0;
+		padding-right: 0;
+	}
+}
+
+.title {
+	font-size: 3.2rem;
+	font-weight: bold;
+	letter-spacing: .1em;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 1.6rem;
+
+	@include mixin.sp {
+		font-size: 2.4rem;
+	}
+
+	span {
+		background-image: linear-gradient(to right ,var.$c-key-1, var.$c-key-2);
+	color: transparent;
+	background-clip: text;
+	}
+}
+
+.privacy {
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 2.25;
+  max-width: 80rem;
+  margin: 0 auto;
+
+  @include mixin.sp {
+    font-size: 1.4rem;
+    line-height: 2;
+  }
+
+  h2 {
+    font-size: 2.4rem;
+    font-weight: bold;
+    margin-top: 6.4rem;
+    border-bottom: .1rem solid;
+
+    @include mixin.sp {
+      font-size: 1.8rem;
+    }
+  }
+
+  a {
+    color: var.$c-link;
+    text-decoration: underline;
+  }
+
+  ul {
+    strong {
+      background-image: none;
+    }
+
+    li {
+      position: relative;
+      padding-left: 1.8rem;
+      line-height: 2;
+
+      &:not(:first-child) {
+        margin-top:.4rem;
+      }
+
+      &::before {
+        content: '';
+        width: .6rem;
+        height: .6rem;
+        background-image: linear-gradient(to right top, var.$c-key-1, var.$c-key-2);
+        border-radius: 50%;
+        position: absolute;
+        left: 0;
+        top: 1.5rem;
+
+        @include mixin.sp {
+          top: 1.3rem;
+        }
+      }
+    }
+  }
+
+  // margins
+
+  & > * {
+    margin-top: 2.4rem;
+
+    &:first-child {
+      margin-top: 0;
+    }
+
+    @include mixin.sp {
+      margin-top: 1.6rem;
+    }
+  }
+
+  h2 {
+    margin-top: 6.4rem;
+
+    @include mixin.sp {
+      margin-top: 4.8rem;
+    }
+  }
+}
+</style>

@@ -37,7 +37,7 @@ const breadcrumbLinks = [
 ]
 ---
 
-<BaseLayout title={ARTICLE_METADATA.title} description={ARTICLE_METADATA.description}>
+<BaseLayout title={`${ARTICLE_METADATA.title} ${page.currentPage}ページ目`} description={ARTICLE_METADATA.description} noindex={true}>
 	<div class="mv">
     <Container>
 			<h1 class="mv__title">

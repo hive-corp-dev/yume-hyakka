@@ -42,7 +42,7 @@ const {posts} = Astro.props;
 const sortedColumns = getSortedColumns(posts);
 ---
 
-<BaseLayout title={`${getColumnCategoryDataBySlug(category).name} | ${COLUMN_CATEGORY_SINGLE_METADATA.title}`} description={`コラムのカテゴリー: ${getColumnCategoryDataBySlug(category).name}に関する記事一覧です。`}>
+<BaseLayout title={`${getColumnCategoryDataBySlug(category).name} | ${COLUMN_CATEGORY_SINGLE_METADATA.title}`} description={`コラムのカテゴリー: ${getColumnCategoryDataBySlug(category).name}に関する記事一覧です。`} noindex={true}>
   <div class="mv">
     <h1 class="mv__title">
       <span>コラム</span>

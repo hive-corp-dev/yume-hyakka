@@ -42,6 +42,11 @@ export const PRIVACY_POLICY_METADATA = {
   description: "夢百科のプライバシーポリシーです。",
 };
 
+export const ABOUT_METADATA = {
+  title: `夢百科について | ${SITE_NAME}`,
+  description: "夢百科で調べられることと、夢占いの内容、広告についてご案内します。",
+};
+
 export const DISCLAIMER_METADATA = {
   title: `免責事項 | ${SITE_NAME}`,
   description: "夢百科の免責事項です。",
